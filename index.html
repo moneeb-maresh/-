@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة فرصتي - ابحث عن وظيفتك المستقبلية</title>
+    <meta name="description"
+        content="منصة تفاعلية تجمع بين أصحاب العمل والباحثين عن وظائف لتسهيل عملية التوظيف والتواصل المباشر.">
+    <!-- Google Fonts - Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>فُرصَتي</h1>
+                    <span>للبحث عن عمل</span>
+                </div>
+            </div>
+
+            <!-- Stats Counter -->
+            <div class="stats-counter" id="statsCounter">
+                <div class="stat-item">
+                    <span class="stat-num" id="totalJobsCount">0</span>
+                    <span class="stat-label">وظيفة متاحة</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num" id="totalCompaniesCount">0</span>
+                    <span class="stat-label">صاحب عمل</span>
+                </div>
+            </div>
+
+            <!-- Role Selector Switch -->
+            <div class="role-selector-container">
+                <button class="role-btn active" id="roleSeekerBtn">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>باحث عن عمل</span>
+                </button>
+                <button class="role-btn" id="roleEmployerBtn">
+                    <i class="fa-solid fa-building-user"></i>
+                    <span>صاحب عمل</span>
+                </button>
+            </div>
+
+            <!-- User Auth Controls -->
+            <div class="auth-container" id="authContainer">
+                <button class="btn btn-secondary auth-btn" id="openAuthModalBtn">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>دخول / تسجيل</span>
+                </button>
+                <div class="user-profile-menu hidden" id="userProfileMenu">
+                    <span class="user-welcome">مرحباً، <strong id="userNameDisplay">...</strong></span>
+                    <button class="btn btn-danger btn-sm logout-btn" id="logoutBtn"
+                        style="padding: 6px 12px; font-size: 0.8rem;">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>خروج</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container main-content">
+
+        <!-- ================= JOB SEEKER VIEW ================= -->
+        <section id="seekerSection" class="view-section active">
+            <!-- Hero Search Section -->
+            <div class="hero-section">
+                <h2>اكتشف فرصتك المهنية القادمة</h2>
+                <p>ابحث بين مئات الوظائف الشاغرة وتواصل مباشرة مع أصحاب العمل دون وسيط</p>
+
+                <div class="search-bar-container">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="searchInput"
+                            placeholder="ابحث بمسمى الوظيفة، الشركة أو الكلمات المفتاحية...">
+                    </div>
+                    <div class="search-filters">
+                        <div class="filter-select-wrapper">
+                            <i class="fa-solid fa-location-dot select-icon"></i>
+                            <select id="locationFilter">
+                                <option value="">كل المدن / المواقع</option>
+                                <option value="remote">عن بُعد (Remote)</option>
+                                <option value="عمان">عمان</option>
+                                <option value="الرياض">الرياض</option>
+                                <option value="جدة">جدة</option>
+                                <option value="القاهرة">القاهرة</option>
+                                <option value="دبي">دبي</option>
+                                <option value="أخرى">مدن أخرى</option>
+                            </select>
+                        </div>
+                        <div class="filter-select-wrapper">
+                            <i class="fa-solid fa-clock select-icon"></i>
+                            <select id="typeFilter">
+                                <option value="">كل أنواع الوظائف</option>
+                                <option value="دوام كامل">دوام كامل</option>
+                                <option value="دوام جزئي">دوام جزئي</option>
+                                <option value="عقد">عقد</option>
+                                <option value="تدريب">تدريب</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="search-btn" id="searchBtn">
+                        <span>ابحث الآن</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Job Listings & Results Header -->
+            <div class="listings-header">
+                <h3 class="section-title">
+                    <span id="resultsTitle">الوظائف المتاحة</span>
+                    <span class="badge" id="jobsBadge">0 وظائف</span>
+                </h3>
+                <div class="listings-sorting">
+                    <label for="sortBy">ترتيب حسب:</label>
+                    <select id="sortBy">
+                        <option value="newest">الأحدث أولاً</option>
+                        <option value="highest-salary">الراتب الأعلى</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Jobs Grid -->
+            <div class="jobs-grid" id="jobsGrid">
+                <!-- Dynamically populated via JS -->
+            </div>
+
+            <!-- No Jobs State -->
+            <div class="empty-state hidden" id="seekerEmptyState">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </div>
+                <h4>لم نجد أي وظائف تطابق بحثك</h4>
+                <p>جرّب استخدام كلمات بحث أخرى أو تعديل الفلاتر المحددة</p>
+                <button class="btn btn-primary" id="resetFiltersBtn">إعادة ضبط الفلاتر</button>
+            </div>
+        </section>
+
+
+        <!-- ================= EMPLOYER VIEW ================= -->
+        <section id="employerSection" class="view-section">
+            <!-- Employer Dashboard Welcome -->
+            <div class="dashboard-hero">
+                <div class="dashboard-hero-text">
+                    <h2>لوحة تحكم صاحب العمل</h2>
+                    <p>أعلن عن وظائف شاغرة جديدة، وأدر الوظائف الحالية للتواصل مع أفضل الكفاءات</p>
+                </div>
+                <button class="btn btn-primary btn-lg" id="openAddJobModalBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>أضف فرصة عمل جديدة</span>
+                </button>
+            </div>
+
+            <!-- Employer Jobs Header -->
+            <div class="listings-header">
+                <h3 class="section-title">
+                    <span>وظائفك المعلنة</span>
+                    <span class="badge badge-accent" id="myJobsBadge">0 وظائف</span>
+                </h3>
+            </div>
+
+            <!-- Employer Jobs Grid -->
+            <div class="jobs-grid" id="employerJobsGrid">
+                <!-- Dynamically populated via JS -->
+            </div>
+
+            <!-- Empty State for Employer -->
+            <div class="empty-state hidden" id="employerEmptyState">
+                <div class="empty-icon">
+                    <i class="fa-regular fa-folder-open"></i>
+                </div>
+                <h4>لم تقم بنشر أي وظيفة بعد</h4>
+                <p>ابدأ بنشر أول وظيفة شاغرة لديك لجذب الباحثين عن عمل</p>
+                <button class="btn btn-primary" id="firstJobBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>انشر وظيفتك الأولى الآن</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= AUTHENTICATION MODAL (LOGIN / REGISTER) ================= -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-card auth-card">
+            <div class="modal-header" style="flex-direction: row; align-items: center; justify-content: space-between;">
+                <div class="auth-tabs" style="display: flex; gap: 15px;">
+                    <button class="auth-tab active" id="tabLoginBtn" type="button"
+                        style="background: none; border: none; font-family: var(--font-primary); font-size: 1.1rem; font-weight: 700; color: var(--color-primary); cursor: pointer; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; transition: var(--transition-fast);">تسجيل
+                        الدخول</button>
+                    <button class="auth-tab" id="tabRegisterBtn" type="button"
+                        style="background: none; border: none; font-family: var(--font-primary); font-size: 1.1rem; font-weight: 700; color: var(--color-text-muted); cursor: pointer; padding-bottom: 5px; transition: var(--transition-fast);">حساب
+                        جديد</button>
+                </div>
+                <button class="close-modal" id="closeAuthModalBtn">&times;</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="modal-body auth-form-pane active"
+                style="display: flex; flex-direction: column; gap: 15px; padding-top: 15px;">
+                <div class="form-group">
+                    <label for="loginEmail">البريد الإلكتروني <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="loginEmail" required placeholder="مثال: email@example.com"
+                            style="width: 100%; background: rgba(15, 23, 42, 0.4); border: 1px solid var(--glass-border); color: var(--color-text-main); padding: 12px 40px 12px 16px; border-radius: var(--radius-md); outline: none;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور"
+                            style="width: 100%; background: rgba(15, 23, 42, 0.4); border: 1px solid var(--glass-border); color: var(--color-text-main); padding: 12px 40px 12px 16px; border-radius: var(--radius-md); outline: none;">
+                    </div>
+                </div>
+                <div class="modal-footer"
+                    style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--glass-border); padding-top: 15px; margin-top: 10px;">
+                    <button type="button" class="btn btn-secondary" id="cancelLoginBtn">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="submitLoginBtn">دخول</button>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="modal-body auth-form-pane"
+                style="display: none; flex-direction: column; gap: 15px; padding-top: 15px;">
+                <div class="form-group">
+                    <label for="registerName">الاسم الكامل <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="registerName" required placeholder="مثال: محمد أحمد"
+                            style="width: 100%; background: rgba(15, 23, 42, 0.4); border: 1px solid var(--glass-border); color: var(--color-text-main); padding: 12px 40px 12px 16px; border-radius: var(--radius-md); outline: none;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">البريد الإلكتروني <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="registerEmail" required placeholder="مثال: email@example.com"
+                            style="width: 100%; background: rgba(15, 23, 42, 0.4); border: 1px solid var(--glass-border); color: var(--color-text-main); padding: 12px 40px 12px 16px; border-radius: var(--radius-md); outline: none;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">كلمة المرور (6 أحرف على الأقل) <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="registerPassword" required placeholder="أدخل كلمة مرور قوية"
+                            style="width: 100%; background: rgba(15, 23, 42, 0.4); border: 1px solid var(--glass-border); color: var(--color-text-main); padding: 12px 40px 12px 16px; border-radius: var(--radius-md); outline: none;">
+                    </div>
+                </div>
+                <div class="modal-footer"
+                    style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--glass-border); padding-top: 15px; margin-top: 10px;">
+                    <button type="button" class="btn btn-secondary" id="cancelRegisterBtn">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="submitRegisterBtn">إنشاء حساب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ADD / EDIT JOB MODAL ================= -->
+    <div class="modal-overlay" id="jobModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة فرصة عمل جديدة</h3>
+                <button class="close-modal" id="closeJobModalBtn">&times;</button>
+            </div>
+            <form id="jobForm" class="modal-body">
+                <input type="hidden" id="jobId" value="">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyName">اسم الشركة أو صاحب العمل <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-building"></i>
+                            <input type="text" id="companyName" required placeholder="مثال: شركة البرمجيات الحديثة">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobTitle">المسمى الوظيفي <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <input type="text" id="jobTitle" required placeholder="مثال: مهندس برمجيات Front-end">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobLocation">مكان العمل (المدينة) <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="jobLocation" required
+                                placeholder="مثال: عمان، الرياض، أو اكتب 'عن بعد'">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobType">نوع الدوام <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-clock"></i>
+                            <select id="jobType" required>
+                                <option value="دوام كامل">دوام كامل (Full-time)</option>
+                                <option value="دوام جزئي">دوام جزئي (Part-time)</option>
+                                <option value="عقد">عقد (Contract)</option>
+                                <option value="تدريب">تدريب (Internship)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobSalary">الراتب المتوقع (اختياري)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            <input type="text" id="jobSalary" placeholder="مثال: 800 - 1200 دينار / ريال">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">البريد الإلكتروني للتواصل <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="contactEmail" required placeholder="مثال: HR@company.com">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactPhone">رقم الهاتف / واتساب للتواصل <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" id="contactPhone" required placeholder="مثال: +962791234567">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobDesc">تفاصيل ومتطلبات الوظيفة <span class="required">*</span></label>
+                    <textarea id="jobDesc" required
+                        placeholder="يرجى كتابة متطلبات الوظيفة، المهارات المطلوبة، والمسؤوليات بالتفصيل..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelJobModalBtn">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="saveJobBtn">حفظ ونشر الوظيفة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================= JOB DETAILS & CONTACT MODAL ================= -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-card details-card">
+            <div class="modal-header">
+                <div class="header-job-info">
+                    <h3 id="detJobTitle">اسم الوظيفة</h3>
+                    <div class="det-company-line">
+                        <span id="detCompanyName">اسم الشركة</span>
+                        <span class="dot-separator">•</span>
+                        <span id="detJobDate">تاريخ النشر</span>
+                    </div>
+                </div>
+                <button class="close-modal" id="closeDetailsModalBtn">&times;</button>
+            </div>
+
+            <div class="modal-body details-body">
+                <!-- Badges -->
+                <div class="details-badges">
+                    <span class="det-badge" id="detJobLocation">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span class="text">موقع الوظيفة</span>
+                    </span>
+                    <span class="det-badge" id="detJobType">
+                        <i class="fa-solid fa-clock"></i>
+                        <span class="text">نوع الدوام</span>
+                    </span>
+                    <span class="det-badge" id="detJobSalary">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <span class="text">الراتب</span>
+                    </span>
+                </div>
+
+                <!-- Description Section -->
+                <div class="details-section">
+                    <h4>وصف الوظيفة والمتطلبات</h4>
+                    <p class="description-text" id="detJobDesc">
+                        هنا سيتم عرض تفاصيل الوظيفة كاملة...
+                    </p>
+                </div>
+
+                <!-- Contact Area -->
+                <div class="contact-box">
+                    <h4>قنوات التواصل مع صاحب العمل</h4>
+                    <p>يمكنك التقديم لهذه الوظيفة أو الاستفسار مباشرة عبر القنوات التالية:</p>
+
+                    <div class="contact-methods">
+                        <a href="#" class="contact-method-card" id="contactEmailLink" target="_blank">
+                            <div class="contact-icon email-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="contact-info">
+                                <span>أرسل سيرة ذاتية</span>
+                                <strong id="contactEmailText">HR@company.com</strong>
+                            </div>
+                            <i class="fa-solid fa-angle-left arrow-icon"></i>
+                        </a>
+
+                        <a href="#" class="contact-method-card" id="contactPhoneLink" target="_blank">
+                            <div class="contact-icon phone-icon">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="contact-info">
+                                <span>اتصال هاتفي مباشر</span>
+                                <strong id="contactPhoneText">+962 79 123 4567</strong>
+                            </div>
+                            <i class="fa-solid fa-angle-left arrow-icon"></i>
+                        </a>
+
+                        <a href="#" class="contact-method-card" id="contactWhatsappLink" target="_blank">
+                            <div class="contact-icon whatsapp-icon">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-info">
+                                <span>تواصل عبر واتساب</span>
+                                <strong>دردشة فورية</strong>
+                            </div>
+                            <i class="fa-solid fa-angle-left arrow-icon"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-full" id="closeDetailsFooterBtn">إغلاق
+                    النافذة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- App Logic JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>
